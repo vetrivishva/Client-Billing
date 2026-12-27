@@ -377,6 +377,64 @@ body{overflow-x:clip}
   .page-head .btn{padding:10px 12px;font-size:14px}
   .modal .frow.c2{grid-template-columns:minmax(0,1fr)}
 }
+/* ===== Bill items: clean stacked cards (mobile-first, desktop too) ===== */
+#cartItems{display:flex;flex-direction:column;gap:10px}
+.cart-item{display:block;border:1.5px solid var(--line);border-radius:14px;background:#fbfdfc;padding:13px 14px 11px}
+.cart-item:last-of-type{border-bottom:1.5px solid var(--line)}
+.ci-head{display:flex;align-items:flex-start;gap:10px}
+.ci-name{flex:1;min-width:0;font-size:16px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.ci-name small{margin-top:2px;font-size:12.5px;line-height:1.4}
+.ci-x{flex:0 0 40px;width:40px;height:40px;margin:-6px -6px 0 0;border:0;border-radius:11px;background:#fdeceb;color:var(--red);font-size:16px;font-weight:800;line-height:1}
+.ci-x:active{transform:scale(.94)}
+.ci-controls{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;margin-top:11px}
+.ci-price{display:flex;align-items:center;gap:4px;flex:1 1 110px;min-width:92px;min-height:48px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-size:13.5px;font-weight:700}
+.ci-price:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,122,107,.14)}
+.ci-price input{flex:1 1 auto;min-width:0;width:auto;border:0;box-shadow:none;padding:8px 2px;min-height:44px;text-align:right;font-weight:800;color:var(--ink)}
+.ci-price input:focus{border:0;box-shadow:none}
+.ci-per{white-space:nowrap}
+.ci-times{flex:0 0 auto;color:var(--muted);font-weight:800;font-size:16px}
+.qtybox{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;margin-left:auto}
+.qtybox button{width:44px;height:44px;flex:0 0 44px;border-radius:11px;font-size:20px}
+.qtybox .qty-input{width:50px;flex:0 0 50px;min-height:44px;padding:8px 2px;font-size:16px}
+.ci-unit{font-weight:800;color:var(--muted);font-size:13.5px;text-align:center;white-space:nowrap}
+.ci-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.ci-calc{color:var(--muted);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.ci-amt{margin-left:auto;font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;color:var(--teal2)}
+/* Damage / return items: same card, warm tint */
+#dmgItems,#dmgOnlyItems{display:flex;flex-direction:column;gap:10px}
+.dmg-item{display:block;border:1.5px solid #ecd9b8;border-radius:14px;background:#fffdf7;padding:13px 14px 11px;font-size:15px}
+.dmg-item:last-child{border-bottom:1.5px solid #ecd9b8}
+.dmg-item .ci-amt{color:#8a5410}
+.dmg-item .qtybox button{color:#8a5410;border-color:#ecd9b8}
+.dmg-rate{display:flex;align-items:center;flex:1 1 auto;min-width:0;min-height:48px;padding:0 10px;border:1.5px solid #ecd9b8;border-radius:12px;background:#fff;color:#8a6a3b;font-weight:800;font-size:15px;white-space:nowrap}
+/* Summary: boxed, clear rows */
+#cartTotals,#dmgOnlyTotals{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;background:#f7faf9;padding:8px 14px 12px}
+#cartTotals .t-row,#dmgOnlyTotals .t-row{gap:14px}
+#cartTotals .t-row>span:last-child,#dmgOnlyTotals .t-row>span:last-child{white-space:nowrap;font-weight:700}
+#cartTotals .t-row.grand,#dmgOnlyTotals .t-row.grand{font-size:21px}
+#cartTotals .t-row.grand>span:last-child{color:var(--teal2)}
+html{scroll-padding-bottom:110px}
+@media screen and (max-width:640px){
+  .cart-item,.dmg-item{padding:13px 12px 11px;border-radius:13px}
+  .ci-name{font-size:15.5px}
+  .ci-times{display:none}
+  .ci-controls{gap:7px}
+  .ci-price{padding:0 8px;min-width:84px}
+  .ci-price input{min-height:44px;font-size:16px}
+  .qtybox .qty-input{width:47px;flex-basis:47px}
+  .ci-amt{font-size:19px}
+  #cartCard{padding-bottom:26px}
+  /* Bill preview sheet: drop # column, names wrap, numbers never squeeze */
+  .sheet th:first-child,.sheet td:first-child{display:none}
+  .sheet th,.sheet td{padding:7px 4px}
+  .sheet td:nth-child(2){overflow-wrap:anywhere;min-width:0}
+  .sheet td.c,.sheet td.r,.sheet th.c,.sheet th.r{white-space:nowrap}
+  .sheet .sums{width:100%}
+  /* Report/customer detail tables reflow instead of sideways scroll */
+  .detail-table{min-width:0;width:100%}
+  .detail-table th,.detail-table td{overflow-wrap:anywhere}
+  .detail-table td.r,.detail-table th.r{white-space:nowrap}
+}
 @media print{
   body{background:#fff;padding:0}
   .app,.toast,.lock,.no-print{display:none!important}
@@ -1093,18 +1151,27 @@ function renderCart(){
   var count=cart.reduce(function(s,i){return s+num(i.qty);},0);
   $("cartCount").textContent=fmtQty(count)+(count===1?" item":" items");
   if(!cart.length){
-    $("cartItems").innerHTML='<div class="empty"><span class="big-ic">🛒</span>No items yet.<br>Tap a product on the left to add it.</div>';
+    $("cartItems").innerHTML='<div class="empty"><span class="big-ic">🛒</span>No items yet.<br>Tap a product above to add it.</div>';
   }else{
     $("cartItems").innerHTML=cart.map(function(i,idx){
-      return '<div class="cart-item"><div class="ci-name">'+esc(i.name)+'<small>Sell '+money(i.price)+' / '+esc(i.unit)+(num(i.cost)>0?' · Buy '+money(i.cost)+' · Profit '+money(i.price-i.cost):"")+'</small></div>'+
-      '<div class="qtybox"><button data-qty="-1" data-idx="'+idx+'" aria-label="Decrease">−</button><input class="qty-input" type="number" inputmode="decimal" min="0" step="0.01" value="'+fmtQty(i.qty)+'" data-qty-idx="'+idx+'" aria-label="Qty"><span style="font-weight:700;color:var(--muted)">'+esc(normalizeUnit(i.unit))+'</span><button data-qty="1" data-idx="'+idx+'" aria-label="Increase">+</button></div>'+
-      '<div class="ci-bottom"><label class="ci-price">₹ <input type="number" inputmode="decimal" min="0" step="0.01" value="'+num(i.price)+'" data-price-idx="'+idx+'"> / '+esc(normalizeUnit(i.unit))+'</label>'+
-      '<span class="ci-amt">'+money(i.qty*i.price)+'</span><button class="ci-remove" data-remove="'+idx+'">Remove</button></div></div>';
+      var unit=esc(normalizeUnit(i.unit));
+      return '<div class="cart-item">'+
+      '<div class="ci-head"><div class="ci-name">'+esc(i.name)+(num(i.cost)>0?'<small>Buy '+money(i.cost)+' · Profit '+money(i.price-i.cost)+' / '+unit+'</small>':"")+'</div>'+
+      '<button class="ci-x" data-remove="'+idx+'" aria-label="Remove item">✕</button></div>'+
+      '<div class="ci-controls"><label class="ci-price">₹<input type="number" inputmode="decimal" min="0" step="0.01" value="'+num(i.price)+'" data-price-idx="'+idx+'" aria-label="Price"><span class="ci-per">/ '+unit+'</span></label>'+
+      '<span class="ci-times">×</span>'+
+      '<div class="qtybox"><button data-qty="-1" data-idx="'+idx+'" aria-label="Decrease quantity">−</button><input class="qty-input" type="number" inputmode="decimal" min="0" step="0.01" value="'+fmtQty(i.qty)+'" data-qty-idx="'+idx+'" aria-label="Qty"><span class="ci-unit">'+unit+'</span><button data-qty="1" data-idx="'+idx+'" aria-label="Increase quantity">+</button></div></div>'+
+      '<div class="ci-foot"><span class="ci-calc">'+money(i.price)+' × '+fmtQty(i.qty)+' '+unit+'</span><span class="ci-amt">'+money(i.qty*i.price)+'</span></div></div>';
     }).join("");
   }
   $("dmgItems").innerHTML=cartDamage.length?cartDamage.map(function(i,idx){
-    return '<div class="dmg-item"><div style="flex:1;min-width:0"><b>'+esc(i.name)+'</b><br><span style="color:var(--muted);font-size:13px">'+fmtQty(i.qty)+' '+esc(normalizeUnit(i.unit))+' × '+money(i.price)+'</span></div>'+
-      '<b style="color:#8a5410">− '+money(i.qty*i.price)+'</b><button class="ci-remove" data-dmg-remove="'+idx+'">Remove</button></div>';
+    var unit=esc(normalizeUnit(i.unit));
+    return '<div class="dmg-item">'+
+      '<div class="ci-head"><div class="ci-name">'+esc(i.name)+'</div>'+
+      '<button class="ci-x" data-dmg-remove="'+idx+'" aria-label="Remove damage item">✕</button></div>'+
+      '<div class="ci-controls"><span class="dmg-rate">'+money(i.price)+' / '+unit+'</span><span class="ci-times">×</span>'+
+      '<div class="qtybox"><button data-dmg-qty="-1" data-dmg-idx="'+idx+'" aria-label="Decrease quantity">−</button><input class="qty-input" type="number" inputmode="decimal" min="0" step="0.01" value="'+fmtQty(i.qty)+'" data-dmg-qty-idx="'+idx+'" aria-label="Qty"><span class="ci-unit">'+unit+'</span><button data-dmg-qty="1" data-dmg-idx="'+idx+'" aria-label="Increase quantity">+</button></div></div>'+
+      '<div class="ci-foot"><span class="ci-calc">'+money(i.price)+' × '+fmtQty(i.qty)+' '+unit+'</span><span class="ci-amt">− '+money(i.qty*i.price)+'</span></div></div>';
   }).join(""):'<p style="color:#a07c46;font-size:13px;margin:8px 0 2px">No damage items on this bill.</p>';
   var m=cartMath();
   $("cartTotals").innerHTML=
@@ -1143,8 +1210,20 @@ $("addDmgBtn").addEventListener("click",function(){
   renderCart(); toast("Damage −"+money(qty*price)+" reduced from bill");
 });
 $("dmgItems").addEventListener("click",function(e){
-  var r=e.target.closest("[data-dmg-remove]"); if(!r) return;
-  cartDamage.splice(+r.dataset.dmgRemove,1); renderCart();
+  var q=e.target.closest("[data-dmg-qty]"); var r=e.target.closest("[data-dmg-remove]");
+  if(q){ var i=cartDamage[+q.dataset.dmgIdx]; i.qty=Math.round((num(i.qty)+(+q.dataset.dmgQty)*qtyStep(i.unit))*100)/100; if(i.qty<=0) cartDamage.splice(+q.dataset.dmgIdx,1); renderCart(); }
+  if(r){ cartDamage.splice(+r.dataset.dmgRemove,1); renderCart(); }
+});
+$("dmgItems").addEventListener("input",function(e){
+  var qinp=e.target.closest("[data-dmg-qty-idx]"); if(!qinp) return;
+  cartDamage[+qinp.dataset.dmgQtyIdx].qty=Math.max(num(qinp.value),0);
+  var val=qinp.value, idx=qinp.dataset.dmgQtyIdx; renderCart();
+  var el=document.querySelector('[data-dmg-qty-idx="'+idx+'"]');
+  if(el){ el.focus(); el.value=val; try{el.setSelectionRange(el.value.length,el.value.length);}catch(err){} }
+});
+$("dmgItems").addEventListener("change",function(e){
+  var qinp=e.target.closest("[data-dmg-qty-idx]"); if(!qinp) return;
+  if(num(qinp.value)<=0){ cartDamage.splice(+qinp.dataset.dmgQtyIdx,1); renderCart(); }
 });
 $("cartItems").addEventListener("click",function(e){
   var q=e.target.closest("[data-qty]"); var r=e.target.closest("[data-remove]");
@@ -1318,8 +1397,13 @@ function renderDmgCart(){
   var total=damageTotalOf(dmgCart);
   $("dmgOnlyCount").textContent=fmtQty(count)+(count===1?" item":" items");
   $("dmgOnlyItems").innerHTML=dmgCart.length?dmgCart.map(function(i,idx){
-    return '<div class="dmg-item"><div style="flex:1;min-width:0"><b>'+esc(i.name)+'</b><br><span style="color:var(--muted);font-size:13px">'+fmtQty(i.qty)+' '+esc(normalizeUnit(i.unit))+' × '+money(i.price)+'</span></div>'+
-      '<b style="color:#8a5410">'+money(i.qty*i.price)+'</b><button class="ci-remove" data-dmgonly-remove="'+idx+'">Remove</button></div>';
+    var unit=esc(normalizeUnit(i.unit));
+    return '<div class="dmg-item">'+
+      '<div class="ci-head"><div class="ci-name">'+esc(i.name)+'</div>'+
+      '<button class="ci-x" data-dmgonly-remove="'+idx+'" aria-label="Remove damage item">✕</button></div>'+
+      '<div class="ci-controls"><span class="dmg-rate">'+money(i.price)+' / '+unit+'</span><span class="ci-times">×</span>'+
+      '<div class="qtybox"><button data-dmgonly-qty="-1" data-dmgonly-idx="'+idx+'" aria-label="Decrease quantity">−</button><input class="qty-input" type="number" inputmode="decimal" min="0" step="0.01" value="'+fmtQty(i.qty)+'" data-dmgonly-qty-idx="'+idx+'" aria-label="Qty"><span class="ci-unit">'+unit+'</span><button data-dmgonly-qty="1" data-dmgonly-idx="'+idx+'" aria-label="Increase quantity">+</button></div></div>'+
+      '<div class="ci-foot"><span class="ci-calc">'+money(i.price)+' × '+fmtQty(i.qty)+' '+unit+'</span><span class="ci-amt">'+money(i.qty*i.price)+'</span></div></div>';
   }).join(""):'<div class="empty" style="padding:20px"><span class="big-ic">↩</span>No damage items yet.<br>Add the damaged product above.</div>';
   $("dmgOnlyTotals").innerHTML='<div class="t-row grand" style="border-top:0;margin-top:0"><span>Give back</span><span>'+money(total)+'</span></div>'+
     '<p style="color:var(--muted);font-size:13.5px;margin:4px 0 0">Give this amount to the customer by '+esc(dmgPayMode)+'.</p>';
@@ -1335,8 +1419,20 @@ $("addDmgOnlyBtn").addEventListener("click",function(){
   renderDmgCart();
 });
 $("dmgOnlyItems").addEventListener("click",function(e){
-  var r=e.target.closest("[data-dmgonly-remove]"); if(!r) return;
-  dmgCart.splice(+r.dataset.dmgonlyRemove,1); renderDmgCart();
+  var q=e.target.closest("[data-dmgonly-qty]"); var r=e.target.closest("[data-dmgonly-remove]");
+  if(q){ var i=dmgCart[+q.dataset.dmgonlyIdx]; i.qty=Math.round((num(i.qty)+(+q.dataset.dmgonlyQty)*qtyStep(i.unit))*100)/100; if(i.qty<=0) dmgCart.splice(+q.dataset.dmgonlyIdx,1); renderDmgCart(); }
+  if(r){ dmgCart.splice(+r.dataset.dmgonlyRemove,1); renderDmgCart(); }
+});
+$("dmgOnlyItems").addEventListener("input",function(e){
+  var qinp=e.target.closest("[data-dmgonly-qty-idx]"); if(!qinp) return;
+  dmgCart[+qinp.dataset.dmgonlyQtyIdx].qty=Math.max(num(qinp.value),0);
+  var val=qinp.value, idx=qinp.dataset.dmgonlyQtyIdx; renderDmgCart();
+  var el=document.querySelector('[data-dmgonly-qty-idx="'+idx+'"]');
+  if(el){ el.focus(); el.value=val; try{el.setSelectionRange(el.value.length,el.value.length);}catch(err){} }
+});
+$("dmgOnlyItems").addEventListener("change",function(e){
+  var qinp=e.target.closest("[data-dmgonly-qty-idx]"); if(!qinp) return;
+  if(num(qinp.value)<=0){ dmgCart.splice(+qinp.dataset.dmgonlyQtyIdx,1); renderDmgCart(); }
 });
 $("dmgPaySeg").addEventListener("click",function(e){ var b=e.target.closest("[data-mode]"); if(!b)return; dmgPayMode=b.dataset.mode;
   document.querySelectorAll("#dmgPaySeg button").forEach(function(x){x.classList.toggle("active",x===b);}); renderDmgCart(); });
