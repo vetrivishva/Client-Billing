@@ -207,13 +207,6 @@ textarea{resize:vertical;min-height:70px}
 .dmg-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0ddc0;font-size:14.5px}
 .dmg-item:last-child{border-bottom:0}
 .pill.damage{background:#fdf3e0;color:#8a5410}
-.pill.lowstock{background:var(--amberbg);color:var(--amber)}
-.pill.outstock{background:var(--redbg);color:var(--red)}
-.pill.instock{background:var(--greenbg);color:#157347}
-.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:#e0483a;color:#fff;font-size:11.5px;font-weight:800;margin-left:auto}
-.stock-warn{background:var(--redbg);border:1.5px solid #f2c9c4;color:#8c2b20;border-radius:12px;padding:11px 14px;font-weight:700;font-size:13.5px;margin-top:12px}
-.stock-ok-txt{color:#157347;font-weight:700}.stock-low-txt{color:var(--amber);font-weight:800}.stock-out-txt{color:var(--red);font-weight:800}
-.ledger-type{font-weight:800}.ledger-in{color:#157347}.ledger-out{color:var(--red)}
 .profit-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .profit-strip .val{font-size:24px;font-weight:800}
 .profit-strip .lbl{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -250,6 +243,139 @@ textarea{resize:vertical;min-height:70px}
   .brand{padding:0 170px 10px 2px}
   .brand>div{min-width:0}
   .brand h1{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+}
+/* ===== Responsive fix: PC sidebar never clips, mobile fully reflows ===== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+.app{align-items:stretch}
+.sidebar{width:248px;flex:0 0 248px;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:20px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 6px 16px;flex:0 0 auto}
+.brand .logo{flex:0 0 44px;margin:0}
+.brand>div{min-width:0}
+.brand h1{font-size:17.5px;line-height:1.25;overflow-wrap:anywhere}
+.brand p{margin-top:2px}
+.lang-switch{flex:0 0 auto;margin-top:14px}
+.lang-switch button{min-height:40px}
+.nav{flex:0 0 auto;margin-top:14px}
+.nav button{min-height:44px;padding:10px 12px}
+.side-foot{flex:0 0 auto;margin-top:auto;padding:14px 10px 4px;line-height:1.55}
+.side-foot b{font-size:13.5px;line-height:1.4;margin-bottom:2px}
+.side-foot span{display:block}
+.side-foot br{display:none}
+.main{min-width:0}
+.card,.grid>*,.bill-layout>*,.frow>*,.unit-row>*{min-width:0}
+.row-main,.row-main span,.section-title,.help-box{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-height:760px){
+  .sidebar{padding-top:14px}
+  .brand{padding-bottom:12px}
+  .brand .logo{width:40px;height:40px;flex-basis:40px;font-size:20px}
+  .lang-switch{margin-top:10px}
+  .nav{margin-top:10px;gap:3px}
+  .nav button{min-height:42px;padding:9px 12px}
+  .side-foot{padding-top:11px}
+}
+@media(max-width:900px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;max-height:none;overflow:visible;position:sticky;top:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:8px;padding:10px 12px 8px;box-shadow:0 8px 22px rgba(4,26,23,.28)}
+  .brand{padding:0;border-bottom:0;gap:10px}
+  .brand .logo{width:40px;height:40px;flex-basis:40px;font-size:19px;border-radius:11px}
+  .brand h1{font-size:16px}
+  .brand p{font-size:11.5px;white-space:nowrap}
+  .lang-switch{position:static;width:150px;margin:0}
+  .lang-switch button{padding:7px 6px;font-size:13px;min-height:40px}
+  .nav{grid-column:1/-1;display:flex;flex-direction:row;gap:6px;margin:0;padding:2px 0 4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{width:auto;flex:0 0 auto;min-height:44px;padding:10px 14px;font-size:13.5px;justify-content:center;text-align:center;white-space:nowrap;scroll-snap-align:center;border:1px solid rgba(255,255,255,.14)}
+  .nav button .ic{display:inline;width:auto;flex:none;font-size:14px}
+  .side-foot{display:none}
+  .main{padding:18px 14px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .stats{grid-template-columns:1fr 1fr}
+  .two,.bill-layout{grid-template-columns:minmax(0,1fr)}
+  .prod-grid{max-height:none;overflow:visible}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  input[type=text],input[type=tel],input[type=number],input[type=password],input[type=search],input[type=date],input[type=month],select,textarea{font-size:16px;min-height:50px}
+  .main{padding:16px 12px calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .card{padding:16px 14px;border-radius:15px}
+  .page-head{align-items:flex-start;gap:10px;margin-bottom:14px}
+  .page-head>div{min-width:0;flex:1 1 190px}
+  .page-head h2{font-size:23px;overflow-wrap:anywhere}
+  .page-head p{font-size:13.5px}
+  .page-head .btn{flex:0 1 auto;min-height:46px;padding:11px 14px}
+  .btn{min-height:46px;white-space:normal;text-align:center}
+  .btn.small{min-height:44px;padding:9px 13px}
+  .grid{gap:10px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:14px 13px}
+  .stat .val{font-size:21px;overflow-wrap:anywhere}
+  .stat .lbl{font-size:11.5px}
+  .stat .sub{font-size:12.5px}
+  .profit-strip{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .profit-strip .card{padding:14px 13px}
+  .profit-strip .card:last-child{grid-column:1/-1}
+  .profit-strip .val{font-size:20px;overflow-wrap:anywhere}
+  .profit-strip .lbl{font-size:11px}
+  .chart{gap:5px;height:138px}
+  .bar-val{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .bar-day{font-size:11px}
+  .section-title{flex-wrap:wrap;font-size:16px}
+  .row-item{flex-wrap:wrap;gap:9px 11px;padding:14px 0}
+  .avatar{width:40px;height:40px;flex-basis:40px}
+  .row-main{flex:1 1 150px}
+  .row-main b{white-space:normal;overflow-wrap:anywhere}
+  .row-end{margin-left:auto}
+  .row-item .btn.small{flex:0 0 auto}
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;min-height:44px}
+  #page-newbill .frow.c2,#page-damage .frow.c2,#page-settings .frow.c2{grid-template-columns:minmax(0,1fr)}
+  #page-settings .frow.c2:has(>button){grid-template-columns:1fr 1fr}
+  .frow.c3{grid-template-columns:1fr 1fr}
+  #page-newbill .frow[style]{grid-template-columns:1fr 1fr!important}
+  #page-newbill .frow[style]>input:first-child{grid-column:1/-1}
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0}
+  .prod-tile{min-height:86px;padding:13px 12px}
+  .prod-tile b{overflow-wrap:anywhere}
+  .unit-row{grid-template-columns:1fr 1fr;gap:10px}
+  .unit-row .btn{grid-column:auto;width:100%;min-height:50px}
+  .dmg-box{padding:14px 12px}
+  .dmg-item{flex-wrap:wrap}
+  .ci-bottom{flex-wrap:wrap}
+  .qtybox button{width:44px;height:44px}
+  .qty-input{width:58px;min-height:44px;font-size:16px}
+  .ci-price input{width:86px;min-height:44px;font-size:16px}
+  .ci-remove{min-height:44px;padding:10px 6px}
+  .seg button{min-height:46px;font-size:13.5px;padding:10px 4px}
+  #generateBtn,#saveDamageBtn{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;box-shadow:0 12px 26px rgba(11,122,107,.35)}
+  .detail-table{min-width:500px;font-size:13px}
+  .switch-row{flex-wrap:wrap}
+  .help-box{padding:15px 14px}
+  .modal-back{padding:10px 8px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .modal{padding:19px 16px;border-radius:18px}
+  .modal .frow.c2{grid-template-columns:1fr 1fr;gap:10px}
+  .modal-actions{gap:9px}
+  .modal-actions .btn{flex:1 1 42%;min-width:0;min-height:48px;padding:11px 10px}
+  .sheet-wrap{padding:10px 4px}
+  .sheet{padding:18px 13px;font-size:13px}
+  .sheet .shop h2{font-size:19px;overflow-wrap:anywhere}
+  .sheet th,.sheet td{padding:6px 3px;overflow-wrap:anywhere}
+  .sheet .meta{font-size:12.5px}
+  .sheet .sign{gap:14px;flex-wrap:wrap}
+  .toast{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:400px){
+  .sidebar{padding:9px 10px 7px;column-gap:8px}
+  .brand .logo{width:37px;height:37px;flex-basis:37px}
+  .brand h1{font-size:15px}
+  .lang-switch{width:134px}
+  .lang-switch button{font-size:12.5px}
+  .nav button{padding:10px 12px;font-size:13px}
+  .main{padding-left:10px;padding-right:10px}
+  .card{padding:15px 12px}
+  .stat .val,.profit-strip .val{font-size:19px}
+  .page-head .btn{padding:10px 12px;font-size:14px}
+  .modal .frow.c2{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
   body{background:#fff;padding:0}
@@ -293,7 +419,6 @@ textarea{resize:vertical;min-height:70px}
       <button data-tab="damage"><span class="ic">↩</span>Damage</button>
       <button data-tab="history"><span class="ic">☰</span>Bills History</button>
       <button data-tab="products"><span class="ic">⬢</span>Products</button>
-      <button data-tab="stock"><span class="ic">▤</span>Stock<span class="nav-badge" id="stockBadge" style="display:none"></span></button>
       <button data-tab="customers"><span class="ic">◉</span>Customers</button>
       <button data-tab="reports"><span class="ic">◔</span>Reports</button>
       <button data-tab="settings"><span class="ic">⚙</span>Settings</button>
@@ -310,7 +435,6 @@ textarea{resize:vertical;min-height:70px}
       </div>
       <div class="grid stats" id="dashStats"></div>
       <div class="profit-strip" id="dashProfit"></div>
-      <div id="dashStockAlert"></div>
       <div class="grid two" style="margin-top:14px">
         <div class="card">
           <div class="section-title">Last 7 days sales</div>
@@ -481,53 +605,6 @@ textarea{resize:vertical;min-height:70px}
       <div class="card" style="padding:6px 18px"><div id="prodList"></div></div>
     </section>
 
-
-    <!-- STOCK -->
-    <section class="page" id="page-stock">
-      <div class="page-head"><div><h2>Stock</h2><p id="stockSummary">Current stock, stock in, adjustment and history</p></div>
-      <button class="btn primary" id="stockInTopBtn">＋ Stock In</button></div>
-      <div class="grid stats" id="stockStats"></div>
-      <div class="grid two" style="margin-top:14px">
-        <div class="card" id="stockInCard">
-          <div class="section-title">Stock In — purchase / add stock</div>
-          <div class="field"><label class="f" for="siProduct">Product</label><select id="siProduct"></select></div>
-          <div class="frow c2">
-            <div class="field"><label class="f" for="siQty">Quantity added</label><input type="number" id="siQty" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 50"></div>
-            <div class="field"><label class="f" for="siBuy">Buying price ₹ / unit (optional)</label><input type="number" id="siBuy" inputmode="decimal" min="0" step="0.01" placeholder="Leave empty = no change"></div>
-          </div>
-          <div class="frow c2">
-            <div class="field"><label class="f" for="siDate">Date</label><input type="date" id="siDate"></div>
-            <div class="field"><label class="f" for="siNote">Supplier / note (optional)</label><input type="text" id="siNote" placeholder="e.g. ABC Traders"></div>
-          </div>
-          <p id="siCurrent" style="color:var(--muted);font-size:13.5px;margin:0 0 12px"></p>
-          <button class="btn primary big" id="saveStockInBtn">＋ Add to Stock</button>
-        </div>
-        <div class="card">
-          <div class="section-title">Stock Adjustment — correct stock</div>
-          <div class="field"><label class="f" for="adjProduct">Product</label><select id="adjProduct"></select></div>
-          <div class="frow c2">
-            <div class="field"><label class="f" for="adjQty">Correct stock quantity</label><input type="number" id="adjQty" inputmode="decimal" step="0.01" placeholder="e.g. 48"></div>
-            <div class="field"><label class="f" for="adjReason">Reason</label><input type="text" id="adjReason" placeholder="e.g. Count correction"></div>
-          </div>
-          <p id="adjCurrent" style="color:var(--muted);font-size:13.5px;margin:0 0 12px"></p>
-          <button class="btn dark big" id="saveAdjustBtn">Save Adjustment</button>
-        </div>
-      </div>
-      <div class="page-head" style="margin-top:26px"><div><h2 style="font-size:21px">Current stock</h2><p id="stockListSummary"></p></div></div>
-      <div class="searchbar"><span class="s-ic">⌕</span><input type="search" id="stockSearch" placeholder="Search stock products…"></div>
-      <div class="chips" id="stockFilters">
-        <button class="chip active" data-sfilter="all">All stock</button>
-        <button class="chip" data-sfilter="low">Low stock</button>
-        <button class="chip" data-sfilter="out">Out of stock</button>
-      </div>
-      <div class="card" style="padding:6px 18px"><div id="stockList"></div></div>
-      <div class="card" style="margin-top:14px">
-        <div class="section-title">Stock history <span style="font-weight:500;color:var(--muted);font-size:13px">every stock in / out / damage / return</span></div>
-        <div class="field"><label class="f" for="ledgerProduct">Show history for</label><select id="ledgerProduct"></select></div>
-        <div style="overflow-x:auto"><div id="ledgerList"></div></div>
-      </div>
-    </section>
-
     <!-- CUSTOMERS -->
     <section class="page" id="page-customers">
       <div class="page-head"><div><h2>Customers</h2><p>Saved automatically from your bills</p></div></div>
@@ -575,15 +652,6 @@ textarea{resize:vertical;min-height:70px}
         <div class="card">
           <div class="section-title">Top selling items</div>
           <div id="topItems"></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div class="section-title">Stock report <span style="font-weight:500;color:var(--muted);font-size:13px">current stock, low / out and stock value</span></div>
-        <div id="stockReportBody"></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn primary" id="printStockBtn">🖨 Print stock report</button>
-          <button class="btn" id="whatsStockBtn" style="color:#128c4a;border-color:#a9dfc2">WhatsApp stock report</button>
-          <button class="btn" data-goto="stock">Open Stock tab →</button>
         </div>
       </div>
       <div class="card" style="margin-top:14px">
@@ -637,7 +705,7 @@ textarea{resize:vertical;min-height:70px}
               <button class="btn" id="resetDemoBtn">↺ Reset demo data</button>
               <button class="btn ghost-danger" id="clearAllBtn">Delete all bills &amp; products</button>
             </div>
-            <p style="color:var(--muted);font-size:13.5px;margin:12px 0 0">Use <b>Export Backup</b> before changing phone/PC, then <b>Import Backup</b> that JSON file on the new device. Product CSV columns: <b>name, buying price, selling price, unit, stock, low stock alert</b> (stock columns optional; unit: pcs, kg, dozen, packet…).</p>
+            <p style="color:var(--muted);font-size:13.5px;margin:12px 0 0">Use <b>Export Backup</b> before changing phone/PC, then <b>Import Backup</b> that JSON file on the new device. Product CSV columns: <b>name, buying price, selling price, unit</b> (unit: pcs, kg, dozen, packet…).</p>
           </div>
           <div class="help-box" data-no-translate style="margin-bottom:14px">
             <b>💾 How is data saved without a database?</b>
@@ -704,10 +772,6 @@ textarea{resize:vertical;min-height:70px}
       <div class="field"><label class="f">Profit per item</label><div id="pProfitPreview" style="padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--greenbg);font-weight:800;min-height:48px">₹0</div></div>
       <div class="field"><label class="f" for="pUnit">Unit</label>
         <select id="pUnit" class="unit-select"></select></div>
-    </div>
-    <div class="frow c2">
-      <div class="field"><label class="f" for="pStock">Current stock quantity</label><input type="number" id="pStock" inputmode="decimal" step="0.01" placeholder="0"></div>
-      <div class="field"><label class="f" for="pLowStock">Low stock alert at</label><input type="number" id="pLowStock" inputmode="decimal" min="0" step="0.01" placeholder="5"></div>
     </div>
     <div class="modal-actions"><button class="btn" data-close="productModal">Cancel</button><button class="btn primary" id="saveProductBtn">Save Product</button></div>
   </div>
@@ -803,7 +867,7 @@ function seedData(){
     ["Tea Powder 250g",94,118,"pack"],["Biscuits Family Pack",24,30,"pack"],["Soap",29,38,"pcs"],
     ["Shampoo 340ml",132,165,"pcs"],["Notebook A4",40,55,"pcs"],["Ball Pen",6,10,"pcs"],
     ["Eggs (12)",66,84,"dozen"],["Onion 1kg",25,34,"kg"],["Tomato 1kg",20,28,"kg"]
-  ].map(function(p,i){ return {id:uid()+Math.random(),name:p[0],buyingPrice:p[1],price:p[2],unit:p[3],stock:[120,40,60,36,48,25,30,40,60,18,50,100,20,45,35][i]||20,lowStock:5}; });
+  ].map(function(p){ return {id:uid()+Math.random(),name:p[0],buyingPrice:p[1],price:p[2],unit:p[3]}; });
   var costOf={}; products.forEach(function(pr){costOf[pr.name]=pr.buyingPrice;});
   function bill(no,cust,phone,items,disc,charges,paid,mode,when,damage){
     items=items.map(function(i){return {name:i.name,qty:i.qty,price:i.price,unit:i.unit,cost:costOf[i.name]||0};});
@@ -832,8 +896,7 @@ function seedData(){
     damages:[{id:uid()+"d1",number:"DMG-001",customer:"Anitha Raj",phone:"9008011223",
       items:[{name:"Notebook A4 (damage)",qty:2,price:40,unit:"pcs"}],total:80,paymentMode:"Cash",
       note:"Water damaged pages",date:daysAgo(0,12,20)}],
-    nextDamage:2,
-    stockLedger:products.map(function(pr){ return {id:uid()+pr.id,date:daysAgo(7,9,0),productId:pr.id,productName:pr.name,type:"In",change:pr.stock,balance:pr.stock,note:"Opening stock",ref:""}; })
+    nextDamage:2
   };
 }
 function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){} }
@@ -847,13 +910,7 @@ function migrate(){
   if(!state.nextDamage) state.nextDamage=state.damages.length+1;
   if(!state.nextBill) state.nextBill=state.bills.length+1;
   if(!state.settings.language) state.settings.language="en";
-  state.products.forEach(function(p){ if(p.buyingPrice==null) p.buyingPrice=0; p.unit=normalizeUnit(p.unit);
-    if(p.stock==null||isNaN(parseFloat(p.stock))) p.stock=0; p.stock=Math.round(num(p.stock)*100)/100;
-    if(p.lowStock==null||isNaN(parseFloat(p.lowStock))) p.lowStock=5; p.lowStock=Math.max(num(p.lowStock),0); });
-  if(!Array.isArray(state.stockLedger)) state.stockLedger=[];
-  state.stockLedger=state.stockLedger.filter(function(e){return e&&typeof e==="object";});
-  state.stockLedger.forEach(function(e){ if(!/^[A-Za-z0-9_-]+$/.test(String(e.id||""))) e.id=uid();
-    e.change=num(e.change); e.balance=num(e.balance); if(!e.type) e.type="Adjust"; if(!e.date) e.date=new Date().toISOString(); });
+  state.products.forEach(function(p){ if(p.buyingPrice==null) p.buyingPrice=0; p.unit=normalizeUnit(p.unit); });
   var costByName={}; state.products.forEach(function(p){costByName[p.name]=num(p.buyingPrice);});
   state.bills.forEach(function(b){
     if(!Array.isArray(b.damageItems)) b.damageItems=[];
@@ -869,69 +926,6 @@ function load(){
   if(!state || !state.settings || !Array.isArray(state.bills)){ state=seedData(); }
   migrate(); save();
 }
-/* ---------- Stock helpers ---------- */
-function round2(n){ return Math.round(num(n)*100)/100; }
-function productById(id){ return state.products.filter(function(p){return p.id===id;})[0]||null; }
-function productByName(name){ var n=String(name||"").trim().toLowerCase();
-  return state.products.filter(function(p){return p.name.trim().toLowerCase()===n;})[0]||null; }
-function stockStatus(p){ var st=num(p.stock);
-  if(st<=0) return ["out","Out of stock","outstock"];
-  if(st<=num(p.lowStock)) return ["low","Low stock","lowstock"];
-  return ["in","In stock","instock"]; }
-function stockCounts(){ var low=0,out=0,value=0;
-  state.products.forEach(function(p){ var k=stockStatus(p)[0]; if(k==="low")low++; if(k==="out")out++;
-    value+=Math.max(num(p.stock),0)*num(p.buyingPrice); });
-  return {low:low,out:out,value:round2(value)}; }
-function updateStockBadge(){ var b=$("stockBadge"); if(!b) return;
-  var c=stockCounts(), n=c.low+c.out;
-  b.textContent=n; b.style.display=n?"inline-flex":"none"; }
-function stockChange(product,delta,type,note,ref,dateIso){
-  if(!product||!delta) return null;
-  delta=round2(delta);
-  product.stock=round2(num(product.stock)+delta);
-  var entry={id:uid(),date:dateIso||new Date().toISOString(),productId:product.id,productName:product.name,
-    type:type,change:delta,balance:product.stock,note:note||"",ref:ref||""};
-  if(!Array.isArray(state.stockLedger)) state.stockLedger=[];
-  state.stockLedger.push(entry);
-  return entry;
-}
-function applyBillStock(bill){
-  (bill.items||[]).forEach(function(i){
-    var p=i.productId?productById(i.productId):null;
-    if(p) stockChange(p,-num(i.qty),"Out","Bill sale",bill.number,bill.date);
-  });
-  (bill.damageItems||[]).forEach(function(i){
-    var p=i.productId?productById(i.productId):productByName(i.name);
-    if(p){ i.productId=p.id; stockChange(p,num(i.qty),"Return","Customer return in bill",bill.number,bill.date); }
-  });
-  bill.stockApplied=true;
-}
-function reverseBillStock(bill){
-  if(!bill.stockApplied) return;
-  (bill.items||[]).forEach(function(i){
-    var p=i.productId?productById(i.productId):null;
-    if(p) stockChange(p,num(i.qty),"Return","Bill deleted",bill.number);
-  });
-  (bill.damageItems||[]).forEach(function(i){
-    var p=i.productId?productById(i.productId):null;
-    if(p) stockChange(p,-num(i.qty),"Damage","Bill deleted",bill.number);
-  });
-}
-function applyDamageStock(entry){
-  (entry.items||[]).forEach(function(i){
-    var p=i.productId?productById(i.productId):productByName(i.name);
-    if(p){ i.productId=p.id; stockChange(p,-num(i.qty),"Damage",entry.note||"Damage entry",entry.number,entry.date); }
-  });
-  entry.stockApplied=true;
-}
-function reverseDamageStock(entry){
-  if(!entry.stockApplied) return;
-  (entry.items||[]).forEach(function(i){
-    var p=i.productId?productById(i.productId):null;
-    if(p) stockChange(p,num(i.qty),"Return","Damage entry deleted",entry.number);
-  });
-}
-
 /* ---------- Profit & period helpers ---------- */
 function billGrossProfit(b){ return (b.items||[]).reduce(function(s2,i){return s2+(num(i.price)-num(i.cost))*num(i.qty);},0); }
 function periodRange(period,dateVal,monthVal,yearVal){
@@ -991,6 +985,8 @@ function amountWords(n){
 /* ---------- Navigation ---------- */
 function switchTab(tab){
   document.querySelectorAll("#mainNav button").forEach(function(b){ b.classList.toggle("active",b.dataset.tab===tab); });
+  var navEl=$("mainNav"), actBtn=navEl.querySelector("button.active");
+  if(actBtn && navEl.scrollWidth>navEl.clientWidth){ navEl.scrollTo({left:Math.max(0,actBtn.offsetLeft-(navEl.clientWidth-actBtn.offsetWidth)/2),behavior:"smooth"}); }
   document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
   $("page-"+tab).classList.add("active");
   window.scrollTo({top:0});
@@ -999,7 +995,6 @@ function switchTab(tab){
   if(tab==="damage"){ renderDamagePage(); }
   if(tab==="history") renderHistory();
   if(tab==="products") renderProdList();
-  if(tab==="stock") renderStockPage();
   if(tab==="customers") renderCustomers();
   if(tab==="reports") renderReports();
   if(tab==="settings") fillSettings();
@@ -1039,10 +1034,6 @@ function renderDashboard(){
     '<div class="card stat"><div class="lbl">Total bills</div><div class="val">'+state.bills.length+'</div><div class="sub">All time</div></div>'+
     '<div class="card stat warn"><div class="lbl">Pending amount</div><div class="val">'+money(pending)+'</div><div class="sub">'+pendingCount+' bill'+(pendingCount===1?"":"s")+' to collect</div></div>';
   $("dashProfit").innerHTML=profitStripHtml();
-  var _sc=stockCounts();
-  $("dashStockAlert").innerHTML=(_sc.low+_sc.out)>0?
-    '<div class="stock-warn" style="margin-top:14px">⚠ Stock alert: '+_sc.out+' out of stock, '+_sc.low+' low stock. <a href="#" data-goto="stock" style="color:inherit;text-decoration:underline">Open Stock tab →</a></div>':"";
-  updateStockBadge();
   var days=[];
   for(var i=6;i>=0;i--){ var d=new Date(now); d.setDate(d.getDate()-i);
     var total=state.bills.filter(function(b){return sameDay(new Date(b.date),d);}).reduce(function(s,b){return s+b.total;},0);
@@ -1063,8 +1054,7 @@ function renderProdGrid(){
   var q=($("prodSearch").value||"").toLowerCase();
   var list=state.products.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1;});
   $("prodGrid").innerHTML=list.length?list.map(function(p){
-    var _st=stockStatus(p);
-    return '<button class="prod-tile" data-add-prod="'+esc(p.id)+'"><b>'+esc(p.name)+'</b><span>'+money(p.price)+'</span><small>per '+esc(p.unit)+' · tap to add</small><small class="'+(_st[0]==="out"?"stock-out-txt":_st[0]==="low"?"stock-low-txt":"stock-ok-txt")+'">Stock: '+fmtQty(p.stock)+' '+esc(p.unit)+(_st[0]!=="in"?" · "+_st[1]:"")+'</small></button>';
+    return '<button class="prod-tile" data-add-prod="'+esc(p.id)+'"><b>'+esc(p.name)+'</b><span>'+money(p.price)+'</span><small>per '+esc(p.unit)+' · tap to add</small></button>';
   }).join(""):'<div class="empty" style="grid-column:1/-1">No products found. Add products in the Products tab, or use Custom item below.</div>';
   var names={}; state.bills.forEach(function(b){ if(b.customer&&b.customer!=="Walk-in customer") names[b.customer]=b.phone||""; });
   state.damages.forEach(function(d){ if(d.customer&&d.customer!=="Walk-in customer") names[d.customer]=d.phone||names[d.customer]||""; });
@@ -1074,11 +1064,10 @@ function renderProdGrid(){
   if($("dmgProdList")) $("dmgProdList").innerHTML=prodOpts;
   if($("dmgProdList2")) $("dmgProdList2").innerHTML=prodOpts;
 }
-function addToCart(name,price,unit,cost,qty,productId){
+function addToCart(name,price,unit,cost,qty){
   unit=normalizeUnit(unit); qty=num(qty)||1;
-  var found=cart.filter(function(i){return i.name===name && i.price===price && normalizeUnit(i.unit)===unit && (i.productId||null)===(productId||null);})[0];
-  if(found) found.qty=Math.round((num(found.qty)+qty)*100)/100;
-  else cart.push({name:name,qty:qty,price:price,unit:unit,cost:num(cost),productId:productId||null});
+  var found=cart.filter(function(i){return i.name===name && i.price===price && normalizeUnit(i.unit)===unit;})[0];
+  if(found) found.qty=Math.round((num(found.qty)+qty)*100)/100; else cart.push({name:name,qty:qty,price:price,unit:unit,cost:num(cost)});
   renderCart();
 }
 function damageTotalOf(list){ return list.reduce(function(s2,i){return s2+num(i.qty)*num(i.price);},0); }
@@ -1107,9 +1096,7 @@ function renderCart(){
     $("cartItems").innerHTML='<div class="empty"><span class="big-ic">🛒</span>No items yet.<br>Tap a product on the left to add it.</div>';
   }else{
     $("cartItems").innerHTML=cart.map(function(i,idx){
-      var _p=i.productId?productById(i.productId):null;
-      var _stockLine=_p?'<small class="'+(num(i.qty)>num(_p.stock)?"stock-out-txt":stockStatus(_p)[0]==="low"?"stock-low-txt":"stock-ok-txt")+'">Stock available: '+fmtQty(_p.stock)+' '+esc(_p.unit)+(num(i.qty)>num(_p.stock)?" · ⚠ More than stock":"")+'</small>':"";
-      return '<div class="cart-item"><div class="ci-name">'+esc(i.name)+'<small>Sell '+money(i.price)+' / '+esc(i.unit)+(num(i.cost)>0?' · Buy '+money(i.cost)+' · Profit '+money(i.price-i.cost):"")+'</small>'+_stockLine+'</div>'+
+      return '<div class="cart-item"><div class="ci-name">'+esc(i.name)+'<small>Sell '+money(i.price)+' / '+esc(i.unit)+(num(i.cost)>0?' · Buy '+money(i.cost)+' · Profit '+money(i.price-i.cost):"")+'</small></div>'+
       '<div class="qtybox"><button data-qty="-1" data-idx="'+idx+'" aria-label="Decrease">−</button><input class="qty-input" type="number" inputmode="decimal" min="0" step="0.01" value="'+fmtQty(i.qty)+'" data-qty-idx="'+idx+'" aria-label="Qty"><span style="font-weight:700;color:var(--muted)">'+esc(normalizeUnit(i.unit))+'</span><button data-qty="1" data-idx="'+idx+'" aria-label="Increase">+</button></div>'+
       '<div class="ci-bottom"><label class="ci-price">₹ <input type="number" inputmode="decimal" min="0" step="0.01" value="'+num(i.price)+'" data-price-idx="'+idx+'"> / '+esc(normalizeUnit(i.unit))+'</label>'+
       '<span class="ci-amt">'+money(i.qty*i.price)+'</span><button class="ci-remove" data-remove="'+idx+'">Remove</button></div></div>';
@@ -1128,14 +1115,13 @@ function renderCart(){
     '<div class="t-row grand"><span>'+(m.total<0?"Pay back to customer":"Total")+'</span><span>'+money(Math.abs(m.total))+'</span></div>'+
     (m.payback>0?'<div class="t-row"><span>Damage is more than the bill — give this amount back</span><span class="bal">'+money(m.payback)+'</span></div>':"")+
     (m.balance>0&&m.total>0?'<div class="t-row"><span>Balance pending</span><span class="bal">'+money(m.balance)+'</span></div>':"")+
-    (m.change>0?'<div class="t-row"><span>Return change</span><span class="neg">'+money(m.change)+'</span></div>':"")+
-    stockWarningHtml();
+    (m.change>0?'<div class="t-row"><span>Return change</span><span class="neg">'+money(m.change)+'</span></div>':"");
 }
 $("prodSearch").addEventListener("input",renderProdGrid);
 $("prodGrid").addEventListener("click",function(e){
   var btn=e.target.closest("[data-add-prod]"); if(!btn) return;
   var p=state.products.filter(function(x){return x.id===btn.dataset.addProd;})[0];
-  if(p){ addToCart(p.name,p.price,p.unit,p.buyingPrice,1,p.id); }
+  if(p){ addToCart(p.name,p.price,p.unit,p.buyingPrice); }
 });
 $("addCustomBtn").addEventListener("click",function(){
   var name=$("customName").value.trim(); var price=num($("customPrice").value);
@@ -1175,17 +1161,6 @@ $("cartItems").addEventListener("change",function(e){
   var qinp=e.target.closest("[data-qty-idx]"); if(!qinp) return;
   if(num(qinp.value)<=0){ cart.splice(+qinp.dataset.qtyIdx,1); renderCart(); }
 });
-function overStockItems(){
-  return cart.filter(function(i){ var p=i.productId?productById(i.productId):null;
-    return p&&num(i.qty)>num(p.stock); }).map(function(i){ var p=productById(i.productId);
-    return {name:i.name,qty:num(i.qty),stock:num(p.stock),unit:p.unit}; });
-}
-function stockWarningHtml(){
-  var over=overStockItems(); if(!over.length) return "";
-  return '<div class="stock-warn">⚠ More than available stock: '+
-    over.map(function(o){return esc(o.name)+" — bill "+fmtQty(o.qty)+" "+esc(o.unit)+", stock "+fmtQty(o.stock)+" "+esc(o.unit);}).join("; ")+
-    '. You can still save the bill; stock will go negative.</div>';
-}
 function renderTotalsOnly(){ var keep=document.activeElement; var val=keep?keep.value:null; renderCart();
   /* restore focus to price/qty input being edited */
   if(keep&&keep.dataset&&(keep.dataset.priceIdx!==undefined||keep.dataset.qtyIdx!==undefined)){
@@ -1214,35 +1189,23 @@ $("custName").addEventListener("change",function(){
 });
 $("generateBtn").addEventListener("click",function(){
   if(!cart.length && !cartDamage.length){ toast("Add at least one item (or a damage item) first"); return; }
-  var over=overStockItems();
-  if(over.length){
-    askConfirm("More than available stock?",
-      over.map(function(o){return o.name+": bill "+fmtQty(o.qty)+" "+o.unit+", stock "+fmtQty(o.stock)+" "+o.unit;}).join("; ")+
-      ". Save the bill anyway? Stock will go negative and show red in the Stock tab.",
-      function(){ doGenerateBill(); });
-    return;
-  }
-  doGenerateBill();
-});
-function doGenerateBill(){
   var m=cartMath();
   var bill={
     id:uid(), number:state.settings.prefix+String(state.nextBill).padStart(3,"0"),
     customer:$("custName").value.trim()||"Walk-in customer",
     phone:$("custPhone").value.replace(/[^\d+]/g,""),
-    items:cart.map(function(i){return {name:i.name,qty:i.qty,price:i.price,unit:i.unit,cost:num(i.cost),productId:i.productId||null};}),
+    items:cart.map(function(i){return {name:i.name,qty:i.qty,price:i.price,unit:i.unit,cost:num(i.cost)};}),
     damageItems:cartDamage.map(function(i){return {name:i.name,qty:i.qty,price:i.price,unit:i.unit};}),
     damageTotal:m.damage, payback:m.payback,
     subtotal:m.sub, discountType:discountType, discountValue:num($("discountVal").value), discountAmt:m.disc,
     charges:m.charges, total:m.total, paid:Math.min(m.paid,Math.max(m.total,0)), balance:m.total>0?m.balance:0,
     paymentMode:payMode, date:new Date().toISOString()
   };
-  applyBillStock(bill);
-  state.bills.push(bill); state.nextBill+=1; save(); updateStockBadge();
+  state.bills.push(bill); state.nextBill+=1; save();
   clearBillForm();
   openBill(bill.id);
   toast("Bill "+bill.number+" created");
-}
+});
 
 /* ---------- Bill view / print / WhatsApp ---------- */
 function sheetHtml(b){
@@ -1395,8 +1358,7 @@ $("saveDamageBtn").addEventListener("click",function(){
     items:dmgCart.map(function(i){return {name:i.name,qty:i.qty,price:i.price,unit:i.unit};}),
     total:damageTotalOf(dmgCart),paymentMode:dmgPayMode,note:$("dmgNote").value.trim(),
     date:new Date().toISOString()};
-  applyDamageStock(entry);
-  state.damages.push(entry); state.nextDamage+=1; save(); updateStockBadge();
+  state.damages.push(entry); state.nextDamage+=1; save();
   clearDamageForm(); renderDamagePage();
   openDamage(entry.id);
   toast("Damage "+entry.number+" saved · "+money(entry.total)+" given back");
@@ -1436,8 +1398,7 @@ document.addEventListener("click",function(e){
   var del=e.target.closest("[data-del-damage]");
   if(del){ var d=state.damages.filter(function(x){return x.id===del.dataset.delDamage;})[0];
     askConfirm("Delete damage entry "+(d?d.number:"")+"?","This damage entry will be permanently removed from history and reports.",function(){
-      if(d) reverseDamageStock(d);
-      state.damages=state.damages.filter(function(x){return x.id!==del.dataset.delDamage;}); save(); updateStockBadge();
+      state.damages=state.damages.filter(function(x){return x.id!==del.dataset.delDamage;}); save();
       renderDamageList(); toast("Damage entry deleted");
     }); }
 });
@@ -1478,8 +1439,7 @@ document.addEventListener("click",function(e){
   var d=e.target.closest("[data-del-bill]"); if(d){
     var b=state.bills.filter(function(x){return x.id===d.dataset.delBill;})[0];
     askConfirm("Delete bill "+(b?b.number:"")+"?","This bill will be permanently removed from history and reports.",function(){
-      if(b) reverseBillStock(b);
-      state.bills=state.bills.filter(function(x){return x.id!==d.dataset.delBill;}); save(); updateStockBadge();
+      state.bills=state.bills.filter(function(x){return x.id!==d.dataset.delBill;}); save();
       renderHistory(); renderDashboard(); toast("Bill deleted");
     });
   }
@@ -1512,7 +1472,7 @@ function renderProdList(){
   $("prodSummary").textContent=state.products.length+" products · buying price is used for profit";
   $("prodList").innerHTML=list.length?list.map(function(p){
     return '<div class="row-item"><div class="avatar">'+esc(p.name.charAt(0).toUpperCase())+'</div>'+
-      '<div class="row-main"><b>'+esc(p.name)+'</b><span>per '+esc(p.unit)+' · Buy '+money(p.buyingPrice)+' · Profit '+money(num(p.price)-num(p.buyingPrice))+'<br><span class="'+(stockStatus(p)[0]==="out"?"stock-out-txt":stockStatus(p)[0]==="low"?"stock-low-txt":"stock-ok-txt")+'">Stock: '+fmtQty(p.stock)+' '+esc(p.unit)+' · '+stockStatus(p)[1]+'</span></span></div>'+
+      '<div class="row-main"><b>'+esc(p.name)+'</b><span>per '+esc(p.unit)+' · Buy '+money(p.buyingPrice)+' · Profit '+money(num(p.price)-num(p.buyingPrice))+'</span></div>'+
       '<div class="row-end"><b>'+money(p.price)+'</b><span style="font-size:12px;color:var(--muted)">selling</span></div>'+
       '<div style="display:flex;gap:6px;margin-left:6px"><button class="btn small" data-edit-prod="'+esc(p.id)+'">Edit</button>'+
       '<button class="btn small ghost-danger" data-del-prod="'+esc(p.id)+'" aria-label="Delete product">✕</button></div></div>';
@@ -1520,14 +1480,14 @@ function renderProdList(){
 }
 $("addProductBtn").addEventListener("click",function(){
   editingProductId=null; $("productModalTitle").textContent="Add Product";
-  $("pName").value=""; $("pPrice").value=""; $("pCost").value=""; $("pUnit").value="pcs"; $("pStock").value=""; $("pLowStock").value="5"; updateProfitPreview();
+  $("pName").value=""; $("pPrice").value=""; $("pCost").value=""; $("pUnit").value="pcs"; updateProfitPreview();
   $("productModal").classList.add("open"); setTimeout(function(){$("pName").focus();},80);
 });
 document.addEventListener("click",function(e){
   var ed=e.target.closest("[data-edit-prod]");
   if(ed){ var p=state.products.filter(function(x){return x.id===ed.dataset.editProd;})[0]; if(!p)return;
     editingProductId=p.id; $("productModalTitle").textContent="Edit Product";
-    $("pName").value=p.name; $("pPrice").value=p.price; $("pCost").value=p.buyingPrice||""; $("pUnit").value=normalizeUnit(p.unit); $("pStock").value=fmtQty(p.stock); $("pLowStock").value=fmtQty(p.lowStock); updateProfitPreview();
+    $("pName").value=p.name; $("pPrice").value=p.price; $("pCost").value=p.buyingPrice||""; $("pUnit").value=normalizeUnit(p.unit); updateProfitPreview();
     $("productModal").classList.add("open"); return; }
   var del=e.target.closest("[data-del-prod]");
   if(del){ var p2=state.products.filter(function(x){return x.id===del.dataset.delProd;})[0];
@@ -1545,16 +1505,9 @@ $("saveProductBtn").addEventListener("click",function(){
   var name=$("pName").value.trim(); var price=num($("pPrice").value); var cost=num($("pCost").value); var unit=$("pUnit").value;
   if(!name){ toast("Enter product name"); return; }
   unit=normalizeUnit(unit);
-  var stockVal=round2(num($("pStock").value)), lowVal=Math.max(num($("pLowStock").value),0);
-  if(editingProductId){ var p=state.products.filter(function(x){return x.id===editingProductId;})[0];
-    if(p){ p.name=name;p.price=price;p.buyingPrice=cost;p.unit=unit;p.lowStock=lowVal;
-      var diff=round2(stockVal-num(p.stock));
-      if(diff!==0) stockChange(p,diff,"Adjust","Stock corrected in product edit","");
-      else p.stock=stockVal; } }
-  else { var np={id:uid(),name:name,price:price,buyingPrice:cost,unit:unit,stock:0,lowStock:lowVal};
-    state.products.push(np);
-    if(stockVal!==0) stockChange(np,stockVal,"In","Opening stock",""); }
-  save(); updateStockBadge(); $("productModal").classList.remove("open"); renderProdList(); toast("Product saved");
+  if(editingProductId){ var p=state.products.filter(function(x){return x.id===editingProductId;})[0]; if(p){p.name=name;p.price=price;p.buyingPrice=cost;p.unit=unit;} }
+  else state.products.push({id:uid(),name:name,price:price,buyingPrice:cost,unit:unit});
+  save(); $("productModal").classList.remove("open"); renderProdList(); toast("Product saved");
 });
 
 /* ---------- Customers ---------- */
@@ -1703,7 +1656,7 @@ function renderReports(){
     '<div class="card stat"><div class="lbl">All-time sales</div><div class="val">'+money(sum(state.bills,function(b){return b.total;}))+'</div><div class="sub">'+state.bills.length+' bills</div></div>'+
     '<div class="card stat warn"><div class="lbl">Pending</div><div class="val">'+money(sum(state.bills,function(b){return b.balance;}))+'</div><div class="sub">To collect from customers</div></div>';
   $("reportProfitStrip").innerHTML=profitStripHtml();
-  renderProfitReport(); renderCustReport(); renderStockReport(); updateStockBadge();
+  renderProfitReport(); renderCustReport();
   var modes=[["Cash","#0b7a6b"],["UPI","#3456b8"],["Card","#d98a16"]];
   var modeTotals=modes.map(function(m){ return {name:m[0],color:m[1],amt:sum(state.bills.filter(function(b){return b.paymentMode===m[0];}),function(b){return b.paid;})}; });
   var collected=modeTotals.reduce(function(s,m){return s+m.amt;},0)||1;
@@ -1722,194 +1675,6 @@ function renderReports(){
     return billRowHtml(b,'<button class="btn small primary" data-pay-bill="'+esc(b.id)+'" style="margin-left:6px">Collect</button>');
   }).join(""):'<div class="empty">🎉 No pending payments. All bills are fully paid.</div>';
 }
-
-
-/* ---------- Stock page ---------- */
-var stockFilter="all";
-function stockProductOptions(selectedId,allLabel){
-  var opts=allLabel?'<option value="">'+esc(allLabel)+'</option>':"";
-  opts+=state.products.map(function(pr){
-    return '<option value="'+esc(pr.id)+'"'+(pr.id===selectedId?" selected":"")+'>'+
-      esc(pr.name)+' — stock '+fmtQty(pr.stock)+' '+esc(pr.unit)+'</option>';
-  }).join("");
-  return opts||'<option value="">No products yet — add in Products tab</option>';
-}
-function fillStockSelects(){
-  ["siProduct","adjProduct"].forEach(function(id){
-    var el=$(id), cur=el.value;
-    el.innerHTML=stockProductOptions(cur);
-    if(cur&&productById(cur)) el.value=cur;
-  });
-  var lp=$("ledgerProduct"), lcur=lp.value;
-  lp.innerHTML=stockProductOptions(lcur,"All products");
-  lp.value=(lcur&&productById(lcur))?lcur:"";
-  updateStockFormInfo();
-}
-function updateStockFormInfo(){
-  var si=productById($("siProduct").value), adj=productById($("adjProduct").value);
-  $("siCurrent").textContent=si?("Current stock: "+fmtQty(si.stock)+" "+si.unit+" · Buying "+money(si.buyingPrice)+" / "+si.unit):"";
-  $("adjCurrent").textContent=adj?("Current stock: "+fmtQty(adj.stock)+" "+adj.unit+" · Low stock alert at "+fmtQty(adj.lowStock)+" "+adj.unit):"";
-  if(adj&&document.activeElement!==$("adjQty")) $("adjQty").value=fmtQty(adj.stock);
-}
-function renderStockPage(){
-  fillStockSelects();
-  if(!$("siDate").value) $("siDate").value=isoDay(new Date());
-  var c=stockCounts();
-  $("stockSummary").textContent=state.products.length+" products · Stock value "+money(c.value)+" · "+c.low+" low · "+c.out+" out of stock";
-  $("stockStats").innerHTML=
-    '<div class="card stat hero"><div class="lbl">Total stock value</div><div class="val">'+money(c.value)+'</div><div class="sub">At buying price</div></div>'+
-    '<div class="card stat"><div class="lbl">Products</div><div class="val">'+state.products.length+'</div><div class="sub">In stock list</div></div>'+
-    '<div class="card stat warn"><div class="lbl">Low stock</div><div class="val">'+c.low+'</div><div class="sub">At or below alert level</div></div>'+
-    '<div class="card stat"><div class="lbl">Out of stock</div><div class="val" style="color:var(--red)">'+c.out+'</div><div class="sub">Zero or negative stock</div></div>';
-  renderStockList(); renderLedger(); updateStockBadge();
-}
-function renderStockList(){
-  var q=($("stockSearch").value||"").toLowerCase();
-  var list=state.products.filter(function(pr){
-    if(q&&pr.name.toLowerCase().indexOf(q)===-1) return false;
-    var k=stockStatus(pr)[0];
-    if(stockFilter==="low"&&k!=="low") return false;
-    if(stockFilter==="out"&&k!=="out") return false;
-    return true;
-  }).sort(function(a,b){
-    var rank={out:0,low:1,in:2};
-    return rank[stockStatus(a)[0]]-rank[stockStatus(b)[0]]||a.name.localeCompare(b.name);
-  });
-  $("stockListSummary").textContent=list.length+" products shown · Total stock value "+money(stockCounts().value);
-  $("stockList").innerHTML=list.length?list.map(function(pr){
-    var st=stockStatus(pr), val=Math.max(num(pr.stock),0)*num(pr.buyingPrice);
-    return '<div class="row-item"><div class="avatar">'+esc(pr.name.charAt(0).toUpperCase())+'</div>'+
-      '<div class="row-main"><b>'+esc(pr.name)+'</b><span>Buy '+money(pr.buyingPrice)+' / '+esc(pr.unit)+
-      ' · Sell '+money(pr.price)+' · Alert at '+fmtQty(pr.lowStock)+' '+esc(pr.unit)+'</span></div>'+
-      '<div class="row-end"><b class="'+(st[0]==="out"?"stock-out-txt":st[0]==="low"?"stock-low-txt":"stock-ok-txt")+'">'+
-      fmtQty(pr.stock)+' '+esc(pr.unit)+'</b><span class="pill '+st[2]+'">'+st[1]+'</span>'+
-      '<span style="display:block;font-size:12px;color:var(--muted);margin-top:3px">Value '+money(val)+'</span></div>'+
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:6px">'+
-      '<button class="btn small primary" data-stock-in="'+esc(pr.id)+'">＋ Stock In</button>'+
-      '<button class="btn small" data-stock-adj="'+esc(pr.id)+'">Adjust</button>'+
-      '<button class="btn small" data-stock-hist="'+esc(pr.id)+'">History</button></div></div>';
-  }).join(""):'<div class="empty"><span class="big-ic">▤</span>No products match. Add products in the Products tab.</div>';
-}
-function ledgerTypeLabel(t){
-  return {In:"Stock In",Out:"Stock Out (bill)",Adjust:"Adjustment",Damage:"Damage",Return:"Return"}[t]||t;
-}
-function renderLedger(){
-  var pid=$("ledgerProduct").value;
-  var list=(state.stockLedger||[]).filter(function(e){return !pid||e.productId===pid;})
-    .slice().sort(function(a,b){return new Date(b.date)-new Date(a.date);}).slice(0,100);
-  $("ledgerList").innerHTML=list.length?
-    '<table class="detail-table"><thead><tr><th>Date</th><th>Product</th><th>Type</th><th class="r">Change</th><th class="r">Balance</th><th>Note</th></tr></thead><tbody>'+
-    list.map(function(e){
-      var pr=productById(e.productId), unit=pr?pr.unit:"";
-      return '<tr><td style="white-space:nowrap">'+fmtDate(e.date)+'<br><span style="color:var(--muted)">'+fmtTime(e.date)+'</span></td>'+
-      '<td><b>'+esc(e.productName||(pr?pr.name:""))+'</b>'+(e.ref?'<br><span style="color:var(--muted)">'+esc(e.ref)+'</span>':"")+'</td>'+
-      '<td class="ledger-type '+(num(e.change)>=0?"ledger-in":"ledger-out")+'">'+esc(ledgerTypeLabel(e.type))+'</td>'+
-      '<td class="r ledger-type '+(num(e.change)>=0?"ledger-in":"ledger-out")+'">'+(num(e.change)>=0?"+":"−")+fmtQty(Math.abs(num(e.change)))+' '+esc(unit)+'</td>'+
-      '<td class="r"><b>'+fmtQty(e.balance)+' '+esc(unit)+'</b></td>'+
-      '<td>'+esc(e.note||"")+'</td></tr>';
-    }).join("")+'</tbody></table>'
-    :'<div class="empty">No stock history yet. Use Stock In to add your first stock.</div>';
-}
-$("stockSearch").addEventListener("input",renderStockList);
-$("stockFilters").addEventListener("click",function(e){
-  var chip=e.target.closest("[data-sfilter]"); if(!chip) return;
-  stockFilter=chip.dataset.sfilter;
-  document.querySelectorAll("#stockFilters .chip").forEach(function(x){x.classList.toggle("active",x===chip);});
-  renderStockList();
-});
-$("ledgerProduct").addEventListener("change",renderLedger);
-["siProduct","adjProduct"].forEach(function(id){ $(id).addEventListener("change",updateStockFormInfo); });
-document.addEventListener("click",function(e){
-  var si=e.target.closest("[data-stock-in]"), adj=e.target.closest("[data-stock-adj]"), hist=e.target.closest("[data-stock-hist]");
-  if(si){ $("siProduct").value=si.dataset.stockIn; updateStockFormInfo();
-    $("stockInCard").scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(function(){$("siQty").focus();},350); }
-  if(adj){ $("adjProduct").value=adj.dataset.stockAdj; updateStockFormInfo(); $("adjQty").value="";
-    $("adjQty").focus(); window.scrollTo({top:0,behavior:"smooth"}); }
-  if(hist){ $("ledgerProduct").value=hist.dataset.stockHist; renderLedger();
-    $("ledgerList").scrollIntoView({behavior:"smooth",block:"start"}); }
-});
-$("stockInTopBtn").addEventListener("click",function(){
-  $("stockInCard").scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(function(){$("siQty").focus();},350);
-});
-$("saveStockInBtn").addEventListener("click",function(){
-  var pr=productById($("siProduct").value);
-  if(!pr){ toast("Add a product first in Products tab"); return; }
-  var qty=num($("siQty").value);
-  if(qty<=0){ toast("Enter stock quantity"); $("siQty").focus(); return; }
-  var buyRaw=$("siBuy").value.trim();
-  if(buyRaw!=="") pr.buyingPrice=Math.max(num(buyRaw),0);
-  var dateIso=$("siDate").value?new Date($("siDate").value+"T12:00:00").toISOString():new Date().toISOString();
-  stockChange(pr,qty,"In",$("siNote").value.trim()||"Stock in / purchase","",dateIso);
-  save(); $("siQty").value=""; $("siBuy").value=""; $("siNote").value="";
-  renderStockPage(); renderProdGrid();
-  toast("Stock added ✓ "+pr.name+" now "+fmtQty(pr.stock)+" "+pr.unit);
-});
-$("saveAdjustBtn").addEventListener("click",function(){
-  var pr=productById($("adjProduct").value);
-  if(!pr){ toast("Add a product first in Products tab"); return; }
-  if($("adjQty").value.trim()===""){ toast("Enter correct stock quantity"); $("adjQty").focus(); return; }
-  var newQty=round2(num($("adjQty").value)), diff=round2(newQty-num(pr.stock));
-  if(diff===0){ toast("Stock is already "+fmtQty(pr.stock)+" "+pr.unit); return; }
-  stockChange(pr,diff,"Adjust",$("adjReason").value.trim()||"Count correction","");
-  save(); $("adjReason").value="";
-  renderStockPage(); renderProdGrid();
-  toast("Stock adjusted ✓ "+pr.name+" now "+fmtQty(pr.stock)+" "+pr.unit);
-});
-function stockReportText(){
-  var c=stockCounts();
-  var lines=[state.settings.shopName+" — Stock Report",fmtDate(new Date().toISOString()),
-    "Total stock value: "+money(c.value)+" · Low: "+c.low+" · Out: "+c.out,""];
-  state.products.slice().sort(function(a,b){return a.name.localeCompare(b.name);}).forEach(function(pr){
-    lines.push(pr.name+": "+fmtQty(pr.stock)+" "+pr.unit+" ("+stockStatus(pr)[1]+") · Value "+
-      money(Math.max(num(pr.stock),0)*num(pr.buyingPrice)));
-  });
-  return lines.join("\n");
-}
-function renderStockReport(){
-  var c=stockCounts();
-  var low=state.products.filter(function(pr){return stockStatus(pr)[0]==="low";});
-  var out=state.products.filter(function(pr){return stockStatus(pr)[0]==="out";});
-  function names(list){ return list.length?list.map(function(pr){
-    return esc(pr.name)+" ("+fmtQty(pr.stock)+" "+esc(pr.unit)+")"; }).join(", "):"None"; }
-  $("stockReportBody").innerHTML=
-    '<div class="legend">'+
-    '<div><span>Total stock value (buying price)</span><b>'+money(c.value)+'</b></div>'+
-    '<div><span>Products</span><b>'+state.products.length+'</b></div>'+
-    '<div><span class="stock-low-txt">Low stock ('+c.low+')</span><span style="text-align:right">'+names(low)+'</span></div>'+
-    '<div><span class="stock-out-txt">Out of stock ('+c.out+')</span><span style="text-align:right">'+names(out)+'</span></div>'+
-    '</div>'+
-    (state.products.length?'<div style="overflow-x:auto;margin-top:12px"><table class="detail-table"><thead><tr><th>Product</th><th class="r">Stock</th><th class="r">Buying ₹</th><th class="r">Value</th><th>Status</th></tr></thead><tbody>'+
-      state.products.slice().sort(function(a,b){return a.name.localeCompare(b.name);}).map(function(pr){
-        var st=stockStatus(pr);
-        return '<tr><td><b>'+esc(pr.name)+'</b></td><td class="r"><b>'+fmtQty(pr.stock)+' '+esc(pr.unit)+'</b></td>'+
-        '<td class="r">'+money(pr.buyingPrice)+'</td><td class="r">'+money(Math.max(num(pr.stock),0)*num(pr.buyingPrice))+'</td>'+
-        '<td><span class="pill '+st[2]+'">'+st[1]+'</span></td></tr>';
-      }).join("")+'</tbody></table></div>':'<div class="empty">No products yet.</div>');
-}
-$("printStockBtn").addEventListener("click",function(){
-  currentBillId=null; currentDamageId=null;
-  $("billModalTitle").textContent="Stock Report";
-  var c=stockCounts();
-  $("billSheet").className="sheet";
-  $("billSheet").innerHTML='<div class="shop"><h2>'+esc(state.settings.shopName)+'</h2>'+
-    '<p>'+esc(state.settings.address||"")+'</p><span class="bill-tag">STOCK REPORT</span></div>'+
-    '<div class="meta"><span><b>Date</b>'+fmtDate(new Date().toISOString())+'</span>'+
-    '<span><b>Total stock value</b>'+money(c.value)+'</span></div>'+
-    '<table><thead><tr><th>Product</th><th class="c">Stock</th><th class="r">Buying ₹</th><th class="r">Value</th><th>Status</th></tr></thead><tbody>'+
-    state.products.slice().sort(function(a,b){return a.name.localeCompare(b.name);}).map(function(pr){
-      return '<tr><td>'+esc(pr.name)+'</td><td class="c">'+fmtQty(pr.stock)+' '+esc(pr.unit)+'</td>'+
-      '<td class="r">'+money(pr.buyingPrice)+'</td><td class="r">'+money(Math.max(num(pr.stock),0)*num(pr.buyingPrice))+'</td>'+
-      '<td>'+stockStatus(pr)[1]+'</td></tr>';
-    }).join("")+'</tbody></table>'+
-    '<div class="sums"><div class="gt"><span>Stock value</span><span>'+money(c.value)+'</span></div>'+
-    '<div><span>Low stock</span><span>'+c.low+'</span></div><div><span>Out of stock</span><span>'+c.out+'</span></div></div>';
-  document.querySelectorAll("#sheetSeg button").forEach(function(x){x.classList.toggle("active",x.dataset.sheet==="a4");});
-  $("billModal").classList.add("open");
-});
-$("whatsStockBtn").addEventListener("click",function(){
-  window.open("https://wa.me/?text="+encodeURIComponent(stockReportText()),"_blank");
-});
 
 /* ---------- Settings / data ---------- */
 function fillSettings(){
@@ -1986,7 +1751,6 @@ $("restoreFile").addEventListener("change",function(){
       var data=JSON.parse(reader.result);
       if(!data.settings||!Array.isArray(data.bills)||!Array.isArray(data.products)) throw new Error("bad");
       var dmgCount=Array.isArray(data.damages)?data.damages.length:0;
-      var ledgerCount=Array.isArray(data.stockLedger)?data.stockLedger.length:0;
       var custKeys={};
       data.bills.forEach(function(b){ custKeys[(b.customer||"Walk-in customer")+"|"+(b.phone||"")]=1; });
       (data.damages||[]).forEach(function(d){ custKeys[(d.customer||"Walk-in customer")+"|"+(d.phone||"")]=1; });
@@ -1994,8 +1758,8 @@ $("restoreFile").addEventListener("change",function(){
       askConfirm("Import this backup?","Current data on this device will be replaced with the backup ("+data.bills.length+" bills, "+data.products.length+" products, "+custCount+" customers, "+dmgCount+" damage entries).",function(){
         state=data; migrate();
         if(!state.settings.language) state.settings.language=lang;
-        save(); applyBrand(); fillSettings(); renderDashboard(); renderProdGrid(); renderHistory(); renderProdList(); renderStockPage(); renderCustomers(); renderReports(); renderDamageList(); clearBillForm();
-        toast("Imported ✓ "+data.bills.length+" bills, "+data.products.length+" products, "+custCount+" customers, "+dmgCount+" damage entries, "+ledgerCount+" stock history");
+        save(); applyBrand(); fillSettings(); renderDashboard(); renderProdGrid(); renderHistory(); renderProdList(); renderCustomers(); renderReports(); renderDamageList(); clearBillForm();
+        toast("Imported ✓ "+data.bills.length+" bills, "+data.products.length+" products, "+custCount+" customers, "+dmgCount+" damage entries");
       });
     }catch(e){ toast("That file is not a valid backup"); }
   };
@@ -2023,16 +1787,14 @@ $("importProductsFile").addEventListener("change",function(){
       var rows=parseCsv(reader.result);
       if(!rows.length) throw new Error("empty");
       var head=rows[0].map(function(h){return h.toLowerCase().replace(/[^a-z]/g,"");});
-      var idx={name:0,buy:1,sell:2,unit:3,stock:4,low:5}, start=0;
-      if(head.some(function(h){return ["name","product","productname","buyingprice","sellingprice","unit","stock","stockqty","quantity","lowstock"].indexOf(h)>-1;})){
+      var idx={name:0,buy:1,sell:2,unit:3}, start=0;
+      if(head.some(function(h){return ["name","product","productname","buyingprice","sellingprice","unit"].indexOf(h)>-1;})){
         start=1;
         head.forEach(function(h,i){
           if(["name","product","productname","item","itemname"].indexOf(h)>-1) idx.name=i;
           else if(["buyingprice","buyprice","buy","cost","purchaseprice"].indexOf(h)>-1) idx.buy=i;
           else if(["sellingprice","sellprice","sell","price","mrp","rate"].indexOf(h)>-1) idx.sell=i;
           else if(h==="unit"||h==="uom") idx.unit=i;
-          else if(["stock","stockqty","quantity","qty","openingstock","currentstock"].indexOf(h)>-1) idx.stock=i;
-          else if(["lowstock","lowstockalert","alertat","reorderlevel"].indexOf(h)>-1) idx.low=i;
         });
       }
       var added=0,updated=0,skipped=0;
@@ -2042,24 +1804,12 @@ $("importProductsFile").addEventListener("change",function(){
         var buy=num(String(cols[idx.buy]||"").replace(/[^0-9.\-]/g,""));
         var sell=num(String(cols[idx.sell]||"").replace(/[^0-9.\-]/g,""));
         var unit=normalizeUnit(cols[idx.unit]||"pcs");
-        var stockRaw=(cols[idx.stock]==null?"":String(cols[idx.stock]).trim());
-        var lowRaw=(cols[idx.low]==null?"":String(cols[idx.low]).trim());
         var existing=state.products.filter(function(p){return p.name.toLowerCase()===name.toLowerCase();})[0];
-        if(existing){ existing.buyingPrice=buy; existing.price=sell; existing.unit=unit;
-          if(lowRaw!=="") existing.lowStock=Math.max(num(lowRaw.replace(/[^0-9.\-]/g,"")),0);
-          if(stockRaw!==""){ var sv=round2(num(stockRaw.replace(/[^0-9.\-]/g,"")));
-            var dff=round2(sv-num(existing.stock));
-            if(dff!==0) stockChange(existing,dff,"Adjust","Stock set by CSV import",""); }
-          updated++; }
-        else{ var np2={id:uid(),name:name,buyingPrice:buy,price:sell,unit:unit,stock:0,
-            lowStock:lowRaw===""?5:Math.max(num(lowRaw.replace(/[^0-9.\-]/g,"")),0)};
-          state.products.push(np2);
-          if(stockRaw!==""){ var sv2=round2(num(stockRaw.replace(/[^0-9.\-]/g,"")));
-            if(sv2!==0) stockChange(np2,sv2,"In","Opening stock (CSV import)",""); }
-          added++; }
+        if(existing){ existing.buyingPrice=buy; existing.price=sell; existing.unit=unit; updated++; }
+        else{ state.products.push({id:uid(),name:name,buyingPrice:buy,price:sell,unit:unit}); added++; }
       }
       if(!added&&!updated){ toast("No valid products found in CSV"); return; }
-      save(); renderProdList(); renderProdGrid(); updateStockBadge();
+      save(); renderProdList(); renderProdGrid();
       toast("Products imported ✓ "+added+" added, "+updated+" updated"+(skipped?", "+skipped+" skipped":""));
     }catch(e){ toast("That file is not a valid product CSV"); }
   };
@@ -2074,7 +1824,7 @@ $("resetDemoBtn").addEventListener("click",function(){
 });
 $("clearAllBtn").addEventListener("click",function(){
   askConfirm("Delete all bills & products?","Damage entries also will be deleted. Shop settings stay. This cannot be undone — take a Backup first if unsure.",function(){
-    state.bills=[]; state.products=[]; state.damages=[]; state.stockLedger=[]; state.nextBill=1; state.nextDamage=1; save(); updateStockBadge();
+    state.bills=[]; state.products=[]; state.damages=[]; state.nextBill=1; state.nextDamage=1; save();
     renderDashboard(); clearBillForm(); toast("All bills & products deleted");
   });
 });
@@ -2101,41 +1851,6 @@ function tryUnlock(){
 var LANG_KEY="nonGstBilling_lang";
 var lang="en";
 var TA_DICT=[
-["Stock In — purchase / add stock","ஸ்டாக் உள்ளே — வாங்குதல் / ஸ்டாக் சேர்"],
-["Stock Adjustment — correct stock","ஸ்டாக் சரிசெய்தல் — ஸ்டாக்கை சரி செய்"],
-["Current stock, stock in, adjustment and history","தற்போதைய ஸ்டாக், ஸ்டாக் உள்ளே, சரிசெய்தல் மற்றும் வரலாறு"],
-["Quantity added","சேர்த்த அளவு"],["Buying price ₹ / unit (optional)","வாங்கும் விலை ₹ / அலகு (விருப்பம்)"],
-["Leave empty = no change","காலியாக விட்டால் = மாற்றம் இல்லை"],
-["Supplier / note (optional)","சப்ளையர் / குறிப்பு (விருப்பம்)"],
-["Add to Stock","ஸ்டாக்கில் சேர்"],["Correct stock quantity","சரியான ஸ்டாக் அளவு"],
-["Count correction","எண்ணிக்கை சரிசெய்தல்"],["Save Adjustment","சரிசெய்தலை சேமி"],
-["Current stock","தற்போதைய ஸ்டாக்"],["Search stock products","ஸ்டாக் பொருட்களைத் தேடு"],
-["All stock","எல்லா ஸ்டாக்"],["Low stock","குறைந்த ஸ்டாக்"],["Out of stock","ஸ்டாக் இல்லை"],
-["Stock history","ஸ்டாக் வரலாறு"],["every stock in / out / damage / return","ஒவ்வொரு ஸ்டாக் உள்ளே / வெளியே / சேதம் / திருப்பம்"],
-["Show history for","வரலாறு காட்டு"],["All products","எல்லா பொருட்களும்"],
-["Total stock value","மொத்த ஸ்டாக் மதிப்பு"],["At buying price","வாங்கும் விலையில்"],
-["In stock list","ஸ்டாக் பட்டியலில்"],["At or below alert level","எச்சரிக்கை அளவில் அல்லது கீழே"],
-["Zero or negative stock","பூஜ்ஜியம் அல்லது எதிர்மறை ஸ்டாக்"],
-["products shown","பொருட்கள் காட்டப்படுகின்றன"],["Alert at","எச்சரிக்கை அளவு"],
-["Stock In","ஸ்டாக் உள்ளே"],["Adjust","சரிசெய்"],["History","வரலாறு"],
-["No products match. Add products in the Products tab","பொருட்கள் இல்லை. பொருட்கள் பகுதியில் சேர்க்கவும்"],
-["Stock Out (bill)","ஸ்டாக் வெளியே (பில்)"],["Adjustment","சரிசெய்தல்"],["Return","திருப்பம்"],
-["No stock history yet. Use Stock In to add your first stock","இன்னும் ஸ்டாக் வரலாறு இல்லை. முதல் ஸ்டாக் சேர்க்க ஸ்டாக் உள்ளே பயன்படுத்தவும்"],
-["Change","மாற்றம்"],["Balance","மீதி"],["Type","வகை"],["Date","தேதி"],["Note","குறிப்பு"],
-["Add a product first in Products tab","முதலில் பொருட்கள் பகுதியில் பொருள் சேர்க்கவும்"],
-["Enter stock quantity","ஸ்டாக் அளவை உள்ளிடவும்"],["Enter correct stock quantity","சரியான ஸ்டாக் அளவை உள்ளிடவும்"],
-["Stock added","ஸ்டாக் சேர்க்கப்பட்டது"],["Stock adjusted","ஸ்டாக் சரிசெய்யப்பட்டது"],["now","இப்போது"],
-["Stock report","ஸ்டாக் அறிக்கை"],["current stock, low / out and stock value","தற்போதைய ஸ்டாக், குறைவு / இல்லை மற்றும் ஸ்டாக் மதிப்பு"],
-["Print stock report","ஸ்டாக் அறிக்கை அச்சிடு"],["WhatsApp stock report","WhatsApp ஸ்டாக் அறிக்கை"],
-["Open Stock tab","ஸ்டாக் பகுதியைத் திற"],["Total stock value (buying price)","மொத்த ஸ்டாக் மதிப்பு (வாங்கும் விலை)"],
-["Stock value","ஸ்டாக் மதிப்பு"],["Buying ₹","வாங்கும் ₹"],["Status","நிலை"],["None","இல்லை"],
-["Current stock quantity","தற்போதைய ஸ்டாக் அளவு"],["Low stock alert at","குறைந்த ஸ்டாக் எச்சரிக்கை அளவு"],
-["Stock available","கிடைக்கும் ஸ்டாக்"],["More than stock","ஸ்டாக்கை விட அதிகம்"],
-["More than available stock","கிடைக்கும் ஸ்டாக்கை விட அதிகம்"],
-["You can still save the bill; stock will go negative","பில்லை சேமிக்கலாம்; ஸ்டாக் எதிர்மறையாகும்"],
-["Save the bill anyway? Stock will go negative and show red in the Stock tab","பில்லை சேமிக்கவா? ஸ்டாக் எதிர்மறையாகி ஸ்டாக் பகுதியில் சிவப்பாகக் காட்டும்"],
-["Stock alert","ஸ்டாக் எச்சரிக்கை"],["out of stock","ஸ்டாக் இல்லை"],["low stock","குறைந்த ஸ்டாக்"],
-["In stock","ஸ்டாக் உள்ளது"],["Stock","ஸ்டாக்"],["Value","மதிப்பு"],["Product","பொருள்"],
 ["Bills History","பில் வரலாறு"],["Damage entries","சேத பதிவுகள்"],["Customer report","வாடிக்கையாளர் அறிக்கை"],["Profit report","லாப அறிக்கை"],
 ["Non-GST Billing","GST இல்லாத பில்லிங்"],["Works offline · Data saved on this device","இணையம் இல்லாமல் வேலை செய்யும் · தகவல் இந்த சாதனத்தில் சேமிக்கப்பட்டுள்ளது"],
 ["Enter owner PIN to open","திறக்க உரிமையாளர் PIN-ஐ உள்ளிடவும்"],["Wrong PIN. Try again.","தவறான PIN. மீண்டும் முயற்சிக்கவும்."],["Unlock","திற"],
@@ -2333,7 +2048,7 @@ function setLanguage(l,saveIt){
     if(_langObserver){ _langObserver.disconnect(); _langObserver=null; }
     _restoreEnglish();
     if(state){ applyBrand(); renderDashboard(); renderProdGrid(); renderCart(); renderDmgCart(); renderDamageList();
-      renderHistory(); renderProdList(); renderStockPage(); renderCustomers(); renderReports(); updateNextBill();
+      renderHistory(); renderProdList(); renderCustomers(); renderReports(); updateNextBill();
       if($("billModal").classList.contains("open")){ if(currentDamageId) openDamage(currentDamageId); else if(currentBillId) openBill(currentBillId); } }
   }
 }
@@ -2352,7 +2067,6 @@ renderProdGrid();
 renderCart();
 renderDmgCart();
 updateNextBill();
-updateStockBadge();
 var _savedLang=null; try{ _savedLang=localStorage.getItem(LANG_KEY); }catch(e){}
 setLanguage(_savedLang||state.settings.language||"en",false);
 if(state.settings.pinEnabled && state.settings.pin){
